@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <button id="theme-toggle" class="theme-toggle" aria-label="Alternar entre modo claro e escuro">Modo claro</button>
+    <main>
+        <section class="profile-selection">
+            <h1>Quem está assistindo?</h1>
+            <ul class="profiles">
+                <li class="profile">
+                    <a href="catalogo/catalogo.html" aria-label="Abrir catálogo do Perfil 1">
+                        <article>
+                            <figure>
+                                <img src="assets/perfil-1.jpeg" alt="Perfil 1">
+                            </figure>
+                            <h2>Perfil 1</h2>
+                        </article>
+                    </a>
+                </li>
+                <li class="profile">
+                    <a href="catalogo/catalogo.html" aria-label="Abrir catálogo do Perfil 2">
+                        <article>
+                            <figure>
+                                <img src="assets/perfil-2.jpeg" alt="Perfil 2">
+                            </figure>
+                            <h2>Perfil 2</h2>
+                        </article>
+                    </a>
+                </li>
+                <li class="profile">
+                    <a href="catalogo/catalogo.html" aria-label="Abrir catálogo do Perfil 3">
+                        <article>
+                            <figure>
+                                <img src="assets/perfil-3.jpeg" alt="Perfil 3">
+                            </figure>
+                            <h2>Perfil 3</h2>
+                        </article>
+                    </a>
+                </li>
+                <li class="profile">
+                    <a href="catalogo/catalogo.html" aria-label="Abrir catálogo do Perfil 4">
+                        <article>
+                            <figure>
+                                <img src="assets/perfil-4.jpeg" alt="Perfil 4">
+                            </figure>
+                            <h2>Perfil 4</h2>
+                        </article>
+                    </a>
+                </li>
+            </ul>
+            <div style="margin-top: 32px; text-align: center;"></div>
+        </section>
+    </main>
+    <script src="theme.js"></script>
+    <script>
+        const profileLinks = document.querySelectorAll('.profiles .profile a');
+
+        profileLinks.forEach(link => {
+            const profileName = link.querySelector('h2')?.textContent?.trim();
+            const profileImage = link.querySelector('img')?.getAttribute('src');
+
+            if (!profileName || !profileImage) return;
+
+            link.addEventListener('click', () => {
+                localStorage.setItem('perfilAtivoNome', profileName);
+                localStorage.setItem('perfilAtivoImagem', profileImage);
+            });
+        });
+    </script>
+</body>
+</html>
